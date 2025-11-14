@@ -2,7 +2,8 @@ import jwt from "jsonwebtoken";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { ApiError } from "../utils/ApiError.js";
 import { User } from "../models/user.models.js";
-
+import dotenv from "dotenv";
+dotenv.config();
 export const verifyJWT = asyncHandler(async (req, res, next) => {
   const { refreshToken, accessToken } = req.cookies;
   // Checkig Tokens

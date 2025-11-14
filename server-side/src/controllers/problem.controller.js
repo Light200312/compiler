@@ -3,6 +3,8 @@ import { Testcase } from "../models/testcase.models.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
+import dotenv from "dotenv";
+dotenv.config();
 
 
 export const getAllProblems=asyncHandler(async(_,res)=>{

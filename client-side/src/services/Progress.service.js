@@ -1,4 +1,7 @@
 import axios from "axios";
+import url from "../url";
+// Define the endpoint once
+const SERVER_ENDPOINT = import.meta.env.VITE_SERVER_ENDPOINT;
 
 class ProgessService {
   constructor() {}
@@ -6,7 +9,8 @@ class ProgessService {
   getProgress = async () => {
     try {
       const userProgress = await axios.get(
-        import.meta.env.VITE_SERVER_ENDPOINT + "/progress/get",{withCredentials:true}
+        `${url}/progress/get`, // <-- Fixed
+        { withCredentials: true }
       );
       return userProgress;
     } catch (error) {
@@ -15,5 +19,4 @@ class ProgessService {
   };
 }
 
-
-export const progressService=new ProgessService();
+export const progressService = new ProgessService();

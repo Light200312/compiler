@@ -4,6 +4,8 @@ import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { runner } from "../utils/runner.js";
+import dotenv from "dotenv";
+dotenv.config();
 
 export const codeRunner = asyncHandler(async (req, res) => {
   const { code, language, problemId } = req.body;

@@ -25,7 +25,7 @@ useEffect(()=>{
   return !loading?(
    <div>
     <Topbar/>
-   {<Outlet/>}
+    <Outlet/>
    </div>
   ):(
     <div className='h-screen w-full flex justify-center items-center' >

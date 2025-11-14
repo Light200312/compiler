@@ -1,11 +1,14 @@
 import axios from "axios";
+import url from "../url";
+// Define the endpoint once
+const SERVER_ENDPOINT = import.meta.env.VITE_SERVER_ENDPOINT;
 
 class AuthService {
   signup = async ({ email, password, fullName, userName }) => {
     if (!email || !password || !fullName || !userName) return;
     try {
       const { data: data } = await axios.post(
-        import.meta.env.VITE_SERVER_ENDPOINT + "/user/signup",
+        `${url}/user/signup`, // <-- Fixed
         {
           email: email,
           password: password,
@@ -25,13 +28,13 @@ class AuthService {
 
     try {
       const { data: data } = await axios.post(
-        import.meta.env.VITE_SERVER_ENDPOINT + "/user/login",
+        `${url}/user/login`, // <-- Cleaned up
         {
           email,
           password,
-          
-        },{
-          withCredentials:true
+        },
+        {
+          withCredentials: true,
         }
       );
 
@@ -40,17 +43,19 @@ class AuthService {
       throw error;
     }
   };
+
   logout = async () => {
     try {
       const { data: data } = await axios.post(
-        import.meta.env.VITE_SERVER_ENDPOINT + "/user/logout",{
-        
-        },{
-          withCredentials:true
+        `${url}/user/logout`, // <-- Cleaned up
+        {},
+        {
+          withCredentials: true,
         }
       );
     } catch (error) {}
   };
+
   forgetPassword = async ({
     email,
     oldPassword,
@@ -61,7 +66,7 @@ class AuthService {
 
     try {
       const { data: data } = await axios.post(
-        import.meta.env.VITE_SERVER_ENDPOINT + "/user/reset-password",
+        `${url}/user/reset-password`, // <-- Cleaned up
         {
           email: email,
           oldPassword: oldPassword,
@@ -75,20 +80,23 @@ class AuthService {
       throw error;
     }
   };
+
   vefifyLogin = async () => {
     try {
       const { data: data } = await axios.get(
-        import.meta.env.VITE_SERVER_ENDPOINT + "/user/verify-login",{withCredentials:true,}
+        `${url}/user/verify-login`, // <-- Cleaned up
+        { withCredentials: true }
       );
       return data;
     } catch (error) {
       throw error;
     }
   };
+
   getUser = async () => {
     try {
       const { data: data } = await axios.get(
-        import.meta.env.VITE_SERVER_ENDPOINT + "/user/get-user"
+        `${url}/user/get-user` // <-- Cleaned up
       );
       return data;
     } catch (error) {
@@ -97,5 +105,4 @@ class AuthService {
   };
 }
 
-
-export const authService=new AuthService();
+export const authService = new AuthService();

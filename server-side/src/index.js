@@ -1,8 +1,8 @@
+import dotenv from "dotenv";
+dotenv.config();
+
 import { app } from "./main.js";
 import { connectDB } from "./database/db.js";
-
-
-
 
 connectDB().then(()=>{
     app.listen(process.env.PORT,()=>{
